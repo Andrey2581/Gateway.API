@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UserSecretsId>6d0c2f3e-5b1f-4d7a-9a55-6f6f0f6c8e21</UserSecretsId>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Versão corrigida da CVE-2026-128145; remover quando o Yarp e o Redis já a trouxerem. -->
+    <PackageReference Include="Microsoft.Bcl.Cryptography" Version="11.0.1" />
+    <PackageReference Include="Microsoft.IdentityModel.JsonWebTokens" Version="8.19.2" />
+    <PackageReference Include="StackExchange.Redis" Version="3.6.0" />
+    <PackageReference Include="Yarp.ReverseProxy" Version="2.3.0" />
+  </ItemGroup>
+
+</Project>
