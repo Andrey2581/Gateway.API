@@ -21,6 +21,7 @@ public class FakeApis : IAsyncDisposable
     public ConcurrentDictionary<string, string[]> Permissions { get; } = new();
     public TimeSpan TokenLifetime { get; set; } = TimeSpan.FromMinutes(15);
     public string? LastLoginIp { get; private set; }
+    public string? LastLogoutBrowser { get; private set; }
 
     public FakeApis()
     {
@@ -52,8 +53,9 @@ public class FakeApis : IAsyncDisposable
             Refreshes.AddOrUpdate(user, 1, (_, count) => count + 1);
             return Results.Ok(Issue(user));
         });
-        _app.MapPost("/api/auth/logout", (RefreshRequest request) =>
+        _app.MapPost("/api/auth/logout", (RefreshRequest request, HttpContext context) =>
         {
+            LastLogoutBrowser = context.Request.Headers.UserAgent;
             _refreshTokens.TryRemove(request.RefreshToken, out _);
             return Results.NoContent();
         });

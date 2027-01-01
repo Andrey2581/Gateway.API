@@ -18,7 +18,7 @@ public static class SessionEndpoints
         auth.MapPost("/logout", async (HttpContext context, SessionService sessions) =>
         {
             if (SessionCookie.Read(context.Request) is { } id)
-                await sessions.EndAsync(id);
+                await sessions.EndAsync(id, context);
             SessionCookie.Delete(context.Response);
 
             return Results.NoContent();
@@ -34,7 +34,7 @@ public static class SessionEndpoints
 
         var tokens = (await response.Content.ReadFromJsonAsync<TokenResponse>())!;
         if (SessionCookie.Read(context.Request) is { } previous)
-            await sessions.EndAsync(previous);
+            await sessions.EndAsync(previous, context);
 
         var (id, session) = await sessions.StartAsync(tokens);
         SessionCookie.Write(context.Response, id, session.ExpiresAt);
