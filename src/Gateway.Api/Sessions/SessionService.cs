@@ -53,7 +53,7 @@ public class SessionService(
         }
     }
 
-    public async Task EndAsync(string id)
+    public async Task EndAsync(string id, HttpContext context)
     {
         var session = await store.GetAsync(id);
         if (session is null)
@@ -62,7 +62,7 @@ public class SessionService(
         await store.RemoveAsync(id);
         try
         {
-            await authentication.LogoutAsync(session.RefreshToken);
+            await authentication.LogoutAsync(session.RefreshToken, context);
         }
         catch (Exception exception) when (exception is HttpRequestException or TaskCanceledException)
         {

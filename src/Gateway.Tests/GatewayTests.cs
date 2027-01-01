@@ -182,10 +182,13 @@ public class GatewayTests(GatewayFixture gateway) : IClassFixture<GatewayFixture
         client.DefaultRequestHeaders.Add("Cookie", stolen);
         Assert.Equal(HttpStatusCode.OK, (await client.GetAsync("/api/products")).StatusCode);
 
+        client.DefaultRequestHeaders.Add("User-Agent", "Navegador/1.0");
         (await client.PostAsync("/api/auth/logout", null)).EnsureSuccessStatusCode();
 
         Assert.Equal(HttpStatusCode.Unauthorized, (await client.GetAsync("/api/products")).StatusCode);
         Assert.False(gateway.Apis.HasSession(user));
+        // O registro de acessos precisa do navegador de quem saiu, e não do gateway.
+        Assert.Equal("Navegador/1.0", gateway.Apis.LastLogoutBrowser);
     }
 
     [Fact]
